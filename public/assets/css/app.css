@@ -398,6 +398,15 @@ select.input { width: auto; }
 .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 .card-footer { padding: 12px 20px; border-top: 1px solid var(--border); }
 
+/* ---------- Comptabilité ---------- */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.nature { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 600; }
+.nature-reel { background: var(--muted); background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.nature-theorique { background: var(--muted); background: color-mix(in srgb, var(--info) 15%, transparent); color: var(--info); }
+.nature-na { background: var(--muted); color: var(--muted-foreground); }
+.amount-in { color: var(--success); font-weight: 600; }
+.amount-out { color: var(--danger); font-weight: 600; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
     .grid-4 { grid-template-columns: repeat(2, 1fr); }

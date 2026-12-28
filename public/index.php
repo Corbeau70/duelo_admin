@@ -74,6 +74,9 @@ switch ($route) {
     case 'withdrawals':
         \Duelo\Controllers\TransactionsController::withdrawals();
         break;
+    case 'accounting':
+        \Duelo\Controllers\AccountingController::index();
+        break;
     default:
         http_response_code(404);
         echo 'Page introuvable';

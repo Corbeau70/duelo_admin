@@ -1,18 +1,22 @@
 <?php
 /**
  * Barre latérale de navigation.
- * Modules actifs : Tableau de bord, Jeux, Bannières, Joueurs, Transactions.
- * Les autres sont grisés (« bientôt »).
+ * Modules actifs : Tableau de bord, Jeux, Bannières, Joueurs, Transactions, Comptabilité.
+ * Les modules à venir sont grisés (« bientôt »).
  */
 $currentRoute = isset($_GET['r']) ? (string)$_GET['r'] : 'dashboard';
 
-$gameRoutes       = ['games', 'game', 'game-toggle'];
-$bannerRoutes     = ['banners', 'banner-new', 'banner-edit', 'banner-delete', 'banner-toggle'];
-$playerRoutes     = ['players', 'player', 'player-toggle'];
+$gameRoutes        = ['games', 'game', 'game-toggle'];
+$bannerRoutes      = ['banners', 'banner-new', 'banner-edit', 'banner-delete', 'banner-toggle'];
+$playerRoutes      = ['players', 'player', 'player-toggle'];
 $transactionRoutes = ['transactions', 'withdrawals'];
+$accountingRoutes  = ['accounting'];
 
 $soonItems = [
-    ['label' => 'Comptabilité', 'icon' => 'coins'],
+    ['label' => 'Saisons',           'icon' => 'trending'],
+    ['label' => 'Files d\'attente',  'icon' => 'activity'],
+    ['label' => 'Incidents',         'icon' => 'alert'],
+    ['label' => 'Journal d\'activité', 'icon' => 'card'],
 ];
 ?>
 <aside class="sidebar" id="sidebar">
@@ -44,6 +48,10 @@ $soonItems = [
         <a class="nav-link<?= in_array($currentRoute, $transactionRoutes, true) ? ' active' : '' ?>" href="<?= e(url('transactions')) ?>">
             <span class="nav-icon"><?= icon('card') ?></span>
             <span>Transactions</span>
+        </a>
+        <a class="nav-link<?= in_array($currentRoute, $accountingRoutes, true) ? ' active' : '' ?>" href="<?= e(url('accounting')) ?>">
+            <span class="nav-icon"><?= icon('coins') ?></span>
+            <span>Comptabilité</span>
         </a>
 
         <p class="nav-section">Modules <span class="badge badge-soon">bientôt</span></p>
