@@ -319,6 +319,68 @@ select.input { width: auto; }
 .auth-subtitle { color: var(--muted-foreground); margin-bottom: 22px; }
 .auth-footer { color: var(--muted-foreground); font-size: 0.8rem; text-align: center; }
 
+/* ---------- Badges de statut ---------- */
+.badge-status { text-transform: capitalize; }
+.badge-active { background: var(--muted); background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.badge-inactive { background: var(--muted); color: var(--muted-foreground); }
+
+/* ---------- Boutons & formulaires inline ---------- */
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(0.95); }
+.inline { display: inline; }
+.small { font-size: 0.8rem; }
+.card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ---------- Jeux ---------- */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.game-card { display: flex; flex-direction: column; overflow: hidden; }
+.game-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--muted); }
+.game-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.game-thumb .badge-status { position: absolute; top: 10px; right: 10px; }
+.game-thumb-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); }
+.game-thumb-placeholder.big { aspect-ratio: 16 / 9; }
+.game-body { padding: 14px 16px; flex: 1; }
+.game-name { font-size: 1rem; }
+.game-cat { font-size: 0.82rem; margin-top: 2px; }
+.game-stats { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.82rem; color: var(--muted-foreground); }
+.game-card .card-actions { padding: 0 16px 16px; }
+.game-detail-img { width: 100%; border-radius: var(--radius-lg); }
+
+/* ---------- Détail / règles ---------- */
+.detail-list { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
+.detail-list dt { color: var(--muted-foreground); font-weight: 500; }
+.detail-list dd { margin: 0; }
+.rules-text { line-height: 1.6; }
+
+/* ---------- Bannières ---------- */
+.banner-list { display: flex; flex-direction: column; gap: 14px; }
+.banner-item { display: flex; align-items: center; gap: 16px; padding: 14px 16px; flex-wrap: wrap; }
+.banner-thumb { width: 120px; height: 68px; flex-shrink: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--muted); }
+.banner-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.banner-info { flex: 1; min-width: 180px; }
+.banner-title-row { display: flex; align-items: center; gap: 10px; }
+.banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Aperçu de bannière ---------- */
+.banner-preview { position: relative; border-radius: var(--radius-xl); overflow: hidden; background: var(--muted); min-height: 200px; display: flex; align-items: flex-end; }
+.bp-image { position: absolute; inset: 0; }
+.bp-image img { width: 100%; height: 100%; object-fit: cover; }
+.bp-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.05)); }
+.bp-content { position: relative; z-index: 1; padding: 20px; color: #fff; }
+.bp-pre { display: none; background: rgb(255 255 255 / 0.2); padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; margin-bottom: 8px; }
+.bp-title { font-size: 1.25rem; margin-bottom: 6px; }
+.bp-text { font-size: 0.85rem; opacity: 0.9; margin-bottom: 12px; }
+.bp-btn { display: none; background: var(--primary); color: var(--primary-foreground); padding: 7px 16px; border-radius: var(--radius-lg); font-weight: 600; font-size: 0.85rem; }
+
+/* ---------- Upload image ---------- */
+.img-upload-preview { max-width: 160px; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 8px; }
+
+@media (max-width: 640px) {
+    .field-row { grid-template-columns: 1fr; }
+    .banner-thumb { width: 90px; height: 54px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
     .grid-4 { grid-template-columns: repeat(2, 1fr); }

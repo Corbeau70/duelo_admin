@@ -151,3 +151,17 @@ function icon(string $name, int $size = 18): string
     $body = $icons[$name] ?? $icons['grid'];
     return '<svg class="icon" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $body . '</svg>';
 }
+
+/**
+ * URL relative d'une image uploadée (depuis public/uploads/<subdir>/),
+ * ou null si le fichier est absent. basename() empêche la traversée de chemin.
+ */
+function upload_img(string $subdir, ?string $filename): ?string
+{
+    if (empty($filename)) {
+        return null;
+    }
+    $filename = basename((string)$filename);
+    $rel = 'uploads/' . trim($subdir, '/') . '/' . $filename;
+    return is_file(ROOT . '/public/' . $rel) ? $rel : null;
+}

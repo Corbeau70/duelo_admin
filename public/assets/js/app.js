@@ -61,6 +61,47 @@
         });
     }
 
+    /* ---------- Aperçu de bannière (formulaire) ---------- */
+    var bannerPreview = document.getElementById('bannerPreview');
+    if (bannerPreview) {
+        var bpPre = document.getElementById('bpPre');
+        var bpTitle = document.getElementById('bpTitle');
+        var bpText = document.getElementById('bpText');
+        var bpBtn = document.getElementById('bpBtn');
+        var bpImage = document.getElementById('bpImage');
+        var fPre = document.getElementById('pre_title');
+        var fTitle = document.getElementById('title');
+        var fText = document.getElementById('text');
+        var fBtn = document.getElementById('btn_msg');
+        var fImage = document.getElementById('image');
+
+        var updatePreview = function () {
+            if (bpPre) { bpPre.textContent = fPre ? fPre.value : ''; bpPre.style.display = (fPre && fPre.value) ? 'inline-block' : 'none'; }
+            if (bpTitle) { bpTitle.textContent = fTitle ? fTitle.value : ''; }
+            if (bpText) { bpText.textContent = fText ? fText.value : ''; }
+            if (bpBtn) { bpBtn.textContent = fBtn ? fBtn.value : ''; bpBtn.style.display = (fBtn && fBtn.value) ? 'inline-block' : 'none'; }
+        };
+        [fPre, fTitle, fText, fBtn].forEach(function (el) {
+            if (el) { el.addEventListener('input', updatePreview); }
+        });
+        if (fImage && bpImage) {
+            fImage.addEventListener('change', function () {
+                var file = fImage.files && fImage.files[0];
+                if (!file) { return; }
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    bpImage.innerHTML = '';
+                    var img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = '';
+                    bpImage.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        updatePreview();
+    }
+
     /* ---------- Graphiques (Chart.js) ---------- */
     if (typeof Chart === 'undefined' || !window.DUELO) { return; }
 

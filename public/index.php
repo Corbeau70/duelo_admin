@@ -35,6 +35,30 @@ switch ($route) {
     case 'dashboard':
         \Duelo\Controllers\DashboardController::index();
         break;
+    case 'games':
+        \Duelo\Controllers\GamesController::index();
+        break;
+    case 'game':
+        \Duelo\Controllers\GamesController::view();
+        break;
+    case 'game-toggle':
+        \Duelo\Controllers\GamesController::toggle();
+        break;
+    case 'banners':
+        \Duelo\Controllers\BannersController::index();
+        break;
+    case 'banner-new':
+        \Duelo\Controllers\BannersController::create();
+        break;
+    case 'banner-edit':
+        \Duelo\Controllers\BannersController::edit();
+        break;
+    case 'banner-delete':
+        \Duelo\Controllers\BannersController::delete();
+        break;
+    case 'banner-toggle':
+        \Duelo\Controllers\BannersController::toggle();
+        break;
     default:
         http_response_code(404);
         echo 'Page introuvable';
