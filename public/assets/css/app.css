@@ -381,6 +381,14 @@ select.input { width: auto; }
     .banner-thumb { width: 90px; height: 54px; }
 }
 
+/* ---------- Joueurs ---------- */
+.badge-suspended { background: var(--muted); background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
+.badge-deleted { background: var(--muted); background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+.filters-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.field-inline .input { min-width: 220px; }
+.user-cell { display: inline-flex; align-items: center; gap: 8px; }
+.avatar-sm { width: 26px; height: 26px; font-size: 0.7rem; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1200px) {
     .grid-4 { grid-template-columns: repeat(2, 1fr); }

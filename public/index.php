@@ -59,6 +59,15 @@ switch ($route) {
     case 'banner-toggle':
         \Duelo\Controllers\BannersController::toggle();
         break;
+    case 'players':
+        \Duelo\Controllers\PlayersController::index();
+        break;
+    case 'player':
+        \Duelo\Controllers\PlayersController::view();
+        break;
+    case 'player-toggle':
+        \Duelo\Controllers\PlayersController::toggle();
+        break;
     default:
         http_response_code(404);
         echo 'Page introuvable';

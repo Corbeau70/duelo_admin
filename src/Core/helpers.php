@@ -165,3 +165,16 @@ function upload_img(string $subdir, ?string $filename): ?string
     $rel = 'uploads/' . trim($subdir, '/') . '/' . $filename;
     return is_file(ROOT . '/public/' . $rel) ? $rel : null;
 }
+
+/** Classe CSS de badge selon le statut (comptes, paiements, parties…). */
+function status_badge_class(string $status): string
+{
+    $map = [
+        'active' => 'badge-active', 'confirmed' => 'badge-active', 'completed' => 'badge-active', 'win' => 'badge-active',
+        'suspended' => 'badge-suspended', 'pending' => 'badge-suspended', 'processing' => 'badge-suspended',
+        'waiting' => 'badge-suspended', 'starting' => 'badge-suspended', 'playing' => 'badge-suspended',
+        'deleted' => 'badge-deleted', 'failed' => 'badge-deleted', 'cancelled' => 'badge-deleted', 'loss' => 'badge-deleted',
+        'inactive' => 'badge-inactive', 'draw' => 'badge-inactive', 'refunded' => 'badge-inactive',
+    ];
+    return $map[$status] ?? 'badge-inactive';
+}
