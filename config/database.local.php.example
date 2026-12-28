@@ -1,0 +1,12 @@
+<?php
+
+// Copiez ce fichier en `database.local.php` (même dossier) et renseignez vos identifiants.
+// Ce fichier est ignoré par git afin de ne pas exposer vos identifiants.
+
+return [
+    'host' => '127.0.0.1',
+    'port' => '3306',
+    'name' => 'duelo',
+    'user' => 'duelo_admin',
+    'pass' => 'VOTRE_MOT_DE_PASSE',
+];

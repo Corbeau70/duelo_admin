@@ -1,205 +1,162 @@
-# DropX Admin - Free Tailwind CSS & Next.js Admin Dashboard Website Template
+# Duelo Admin
 
-**A free admin dashboard template by [DataDropX](https://datadropx.net).**
+Interface d'administration privée de la plateforme de jeu **Duelo**.
 
-DropX Admin is a production-ready dashboard built with Next.js 16, React 19, TypeScript and Tailwind CSS v4. It ships with 8 dashboards, 9 complete apps, 18 authentication screens and 100+ UI components, all with light and dark mode.
+Application **PHP / MySQL** indépendante de l'application joueurs : elle se connecte
+à la **même base de données MySQL** que Duelo, avec des accès strictement contrôlés,
+pour suivre l'activité, administrer les joueurs, les jeux et les bannières, et piloter
+la comptabilité des Coins.
 
-**Live demo:** [themewagon.github.io/dropx-admin](https://preview.themewagon.com/dropx-admin/)
-
-## Download
-
-- **Download:** [Get it on ThemeWagon](https://themewagon.com/themes/dropx-admin/)
-- **Git:** `git clone https://github.com/themewagon/dropx-admin.git`
-
-```bash
-yarn install
-yarn dev
-```
-
-![DropX Admin screenshot](public/screenshot.png)
-_(Screenshot placeholder: add `public/screenshot.png`.)_
+> Application en cours de construction. Le tableau de bord est opérationnel ;
+> les modules de gestion (joueurs, jeux, bannières, transactions, comptabilité)
+> seront ajoutés progressivement.
 
 ---
 
-## Features
+## Prérequis
 
-### Dashboards (8)
+- **PHP 8.1+** avec les extensions `pdo_mysql`, `session`, `json`.
+- **MySQL 5.7+ / MariaDB 10.3+** (la base `duelo` existante).
+- Serveur web **Apache** (fichiers `.htaccess` fournis) — ou Nginx avec une configuration équivalente.
 
-Default, Analytics, CRM, E-commerce, LMS, Project Management, SaaS and Support Desk.
+## Installation
 
-### Apps (9)
+1. Déposez les fichiers sur votre hébergement. **Le dossier racine web (DocumentRoot)
+   doit pointer sur le dossier `public/`.**
 
-| App          | Pages                                                                                                                                          |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| E-commerce   | Product list, product grid, product details, add product, orders, order details, customers, customer details, cart, checkout, billing, invoice |
-| Email        | Inbox, email detail, compose                                                                                                                   |
-| Events       | Event list, event detail, create event                                                                                                         |
-| E-learning   | Course, student overview, trainer profile                                                                                                      |
-| Social       | Feed, activity log, notifications, followers                                                                                                   |
-| Support Desk | Table view, card view, contacts, contact detail, ticket preview, quick links, reports                                                          |
-| Calendar     | Month view with event dialog                                                                                                                   |
-| Chat         | Conversations with search and filters                                                                                                          |
-| Kanban       | Task board                                                                                                                                     |
+   ```
+   /votre-hebergement/
+     ├── public/        ← DocumentRoot (index.php, assets, uploads)
+     ├── config/        ← hors web (protégé par .htaccess)
+     ├── src/           ← hors web
+     ├── views/         ← hors web
+     ├── migrations/    ← hors web
+     └── storage/       ← hors web (logs)
+   ```
 
-### Pages
+2. Créez un fichier de configuration local (ignoré par git) :
 
-- **Authentication (18):** login, register, forgot password, reset password, confirm mail and lock screen, each in Simple, Card and Split styles
-- **User:** profile and account settings
-- **Pricing (2), FAQ (3), Errors (404, 500)**
-- **Misc:** landing, starter, associations, invite people, privacy policy
+   ```bash
+   cp config/database.local.php.example config/database.local.php
+   ```
 
-### Layout
+   Puis renseignez vos identifiants MySQL dans `config/database.local.php`.
+   Vous pouvez aussi utiliser les variables d'environnement
+   `DUEL_DB_HOST`, `DUEL_DB_PORT`, `DUEL_DB_NAME`, `DUEL_DB_USER`, `DUEL_DB_PASS`.
 
-- Collapsible vertical sidebar with icon-only mode
-- Mobile and tablet drawer navigation
-- Header with search (`Ctrl` / `Cmd` + `K`), theme toggle, fullscreen and user menu
-- Light, dark and system themes
+3. Exécutez les migrations (à faire **une seule fois**, avec un compte MySQL
+   administrateur) :
 
-### Components and modules
+   ```bash
+   mysql -u root -p duelo < migrations/001_admin_users.sql
+   mysql -u root -p duelo < migrations/002_admin_activity_log.sql
+   ```
 
-- **UI components (30+):** accordion, alerts, avatars, badges, breadcrumbs, buttons, cards, carousel, collapse, cookie notice, count-up, dropdowns, list group, modals, navs and tabs, offcanvas, pagination, pictures and lightbox, placeholders, popovers, progress bars, scrollspy, search, sortable list, spinners, timeline, toasts, tooltips, tree view, typed text and video players
-- **Forms:** basic, advanced, floating labels, validation and a multi-step wizard
-- **Tables:** basic, advanced (sorting, search, pagination) and bulk select
-- **Charts:** Recharts with a theme-aware color palette
-- **Maps:** Leaflet with OpenStreetMap (no API key)
-- **Icons:** icon galleries built on Lucide
-- **Utilities:** background, borders, colors, display, flex, float, grid, sizing, spacing, typography and more
+   La migration `003_admin_db_user.sql` est **optionnelle** : elle crée un compte
+   MySQL dédié avec des privilèges limités (principe du moindre privilège).
+   Relisez-la et adaptez-la avant exécution.
 
-### Developer experience
+4. Créez le premier administrateur :
 
-- TypeScript strict mode and typed mock data in `data/`
-- One navigation config (`config/navigation.ts`) drives the sidebar, breadcrumbs and sitemap
-- Shared design tokens for color, radius, shadow and type in `app/globals.css`
-- Accessible by default: visible focus rings, labelled controls and reduced-motion support
-- SEO ready: per-page titles, Open Graph image, `robots.txt` and `sitemap.xml`
+   ```bash
+   php scripts/create_admin.php
+   ```
 
-## Tech stack
+5. Ouvrez `https://votre-domaine/` (ou `http://votre-domaine/public/`) et connectez-vous
+   avec le compte administrateur créé.
 
-| Layer     | Library                                                   | Version |
-| --------- | --------------------------------------------------------- | ------- |
-| Framework | [Next.js](https://nextjs.org) (App Router)                | 16.4.5  |
-| UI        | [React](https://react.dev)                                | 19.2.8  |
-| Language  | [TypeScript](https://www.typescriptlang.org)              | 5.9     |
-| Styling   | [Tailwind CSS](https://tailwindcss.com)                   | 4.3     |
-| State     | [Redux Toolkit](https://redux-toolkit.js.org)             | 2.12    |
-| Charts    | [Recharts](https://recharts.org)                          | 3.10    |
-| Maps      | [Leaflet](https://leafletjs.com)                          | 1.9.4   |
-| Icons     | [Lucide](https://lucide.dev)                              | 1.28    |
-| Theming   | [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6   |
-| Toasts    | [Sonner](https://sonner.emilkowal.ski)                    | 2.0     |
+## Configuration
 
-## Requirements
+Le fichier `config/config.php` centralise les paramètres :
 
-- Node.js 20 or newer
-- Yarn 1.x (or npm / pnpm)
+| Clé | Description |
+| --- | --- |
+| `app_name` | Nom affiché de l'application. |
+| `app_env` | `production` (erreurs masquées) ou `development` (erreurs affichées). |
+| `timezone` | Fuseau horaire pour les filtres de période (défaut `Africa/Douala`). |
+| `coins_per_fcf` | Conversion Coins ↔ FCFA. Confirmé : **17 Coins = 1 FCFA**. |
+| `coins_per_fcf_withdraw` | Taux de conversion aux retraits. **`null`** tant que non vérifié (table `withdrawals` vide dans la base fournie). |
+| `online_last_seen_minutes` | Fenêtre pour considérer un joueur « en ligne » (défaut 5 min). |
 
-## Getting started
-
-```bash
-git clone https://github.com/themewagon/dropx-admin.git
-cd dropx-admin
-yarn install
-yarn dev
-```
-
-Open [http://localhost:3000](http://localhost:3000). The root route redirects to `/dashboard`.
-
-### Scripts
-
-| Command          | What it does                       |
-| ---------------- | ---------------------------------- |
-| `yarn dev`       | Start the development server       |
-| `yarn build`     | Create a production build          |
-| `yarn start`     | Serve the production build         |
-| `yarn lint`      | Run ESLint                         |
-| `yarn typecheck` | Run the TypeScript compiler checks |
-| `yarn format`    | Format the code with Prettier      |
-
-## Build and deploy
-
-```bash
-yarn build
-yarn start
-```
-
-### Deploy to Vercel
-
-1. Push the project to a GitHub repository.
-2. Import it at [vercel.com/new](https://vercel.com/new). Vercel detects Next.js automatically.
-3. Update `url` in `config/site.ts` to your live domain so Open Graph links and the sitemap point to it.
-
-The template has no environment variables or backend, so no extra setup is needed. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for other hosts.
-
-## Folder structure
+## Architecture
 
 ```
-app/
-  (admin)/          Admin area: dashboards, apps, pages, components, modules, utilities
-  (auth)/           Authentication screens
-  globals.css       Theme tokens (colors, radius, shadows, chart palette)
-  layout.tsx        Root layout and site metadata
-components/
-  layout/           Sidebar, header, user menu, breadcrumb, footer
-  ui/               Reusable primitives (Button, Card, Input, Select, Table styles...)
-config/
-  navigation.ts     Sidebar menu, single source of truth for routes
-  site.ts           Site name, URL, author and demo user
-data/               Typed mock data (CRM, e-commerce, LMS)
-lib/                Helpers (cn, formatters, chart theme)
-public/brand/       DataDropX logo files
-store/              Redux store and slices
-types/              Shared TypeScript types
+public/            Point d'entrée web (index.php = front controller)
+  assets/          CSS3, JS, Chart.js (vendorisé en local)
+  uploads/         Images uploadées (bannières) — exécution PHP désactivée
+config/            Configuration (database, config) — hors web
+src/
+  Core/            bootstrap, base de données (PDO), auth, CSRF, helpers, vues
+  Models/          (à venir) modèles métier
+  Services/        StatsService (agrégats du tableau de bord)
+  Controllers/     AuthController, DashboardController
+views/             Templates PHP (layout, connexion, tableau de bord)
+migrations/        Migrations SQL proposées (non exécutées automatiquement)
+scripts/           Scripts CLI (création du premier admin)
+storage/logs/      Journal (à activer avec le module de journal d'activité)
 ```
 
-## Customization
+**Routage** : toutes les pages passent par `public/index.php?r=<route>`
+(ex. `index.php?r=dashboard`). Aucun besoin de réécriture d'URL.
 
-### Theme and colors
+## Sécurité
 
-All colors are CSS variables in `app/globals.css`. Edit `:root` for light mode and `.dark` for dark mode. The primary color is set in the `@theme` block (`--color-primary`), and chart colors use `--chart-1` to `--chart-7`.
+- **Requêtes préparées PDO** partout (`PDO::ATTR_EMULATE_PREPARES = false`).
+- **Protection XSS** : échappement `htmlspecialchars` systématique via `e()`.
+- **Protection CSRF** : jetons sur la connexion et la déconnexion (et les futures actions sensibles).
+- **Sessions admin dédiées** : table `admin_users` distincte des joueurs, cookies `HttpOnly`/`SameSite`,
+  régénération d'identifiant de session à la connexion.
+- **Moindre privilège** : migration optionnelle pour un compte MySQL en lecture + écritures ciblées.
+- **Uploads protégés** : exécution PHP désactivée dans `public/uploads/`.
+- **En-têtes de sécurité** : `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`.
+- Les dossiers `config/`, `src/`, `views/`, `migrations/`, `storage/` sont bloqués par `.htaccess`.
 
-### Logo
+## Fonctionnalités
 
-Replace the files in `public/brand/` and update `components/ui/logo.tsx`. The favicon, Apple icon and Open Graph image are `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` and `app/opengraph-image.png`.
+### Opérationnel
+- **Connexion administrateur** sécurisée (session dédiée, CSRF).
+- **Tableau de bord** :
+  - cartes joueurs (total, actifs, suspendus, email vérifié, en ligne, nouveaux aujourd'hui/semaine/mois) ;
+  - cartes parties (total, en cours, terminées, annulées) ;
+  - cartes économie (transactions en attente/échouées, frais, Coins en circulation) ;
+  - cartes d'activité sur la période (inscrits, parties, dépôts/retraits FCFA, Coins) ;
+  - filtres de période : aujourd'hui, 7 jours, 30 jours, ce mois, période personnalisée ;
+  - graphiques (dépôts par jour, résultats des parties, circulation des Coins) ;
+  - tableaux (jeux les plus joués, files d'attente populaires).
+- **Thème clair / sombre**, interface responsive.
 
-### Navigation
+### À venir (planifiés)
+- Gestion des joueurs (recherche, profil, suspension/réactivation, journal).
+- Gestion des jeux (activation via `games.status`).
+- Gestion des bannières du carousel (CRUD sur la table `banners`, aperçu).
+- Suivi des transactions et des parties.
+- Module comptabilité Coins / rentabilité théorique.
+- Saisons, files d'attente, incidents, journal d'activité admin.
 
-Add, remove or reorder menu items in `config/navigation.ts`. Each item takes a `title`, `href`, optional Lucide `icon` and optional `children`.
+## Base de données
 
-### Site details
+L'application exploite la structure existante de la base `duelo` **sans la modifier**.
+Tables utilisées par le tableau de bord : `users`, `matches`, `match_players`, `games`,
+`queues`, `payments`, `withdrawals`, `wallets`, `wallet_transactions`.
 
-Set the name, description, live URL and demo user in `config/site.ts`.
+Seules de **nouvelles tables** sont proposées (migrations 001/002) pour les comptes
+administrateurs et le journal d'activité — elles ne touchent pas aux tables de l'application.
 
-More detail in [docs/CUSTOMIZATION.md](docs/CUSTOMIZATION.md).
+## Limites et points d'attention
 
-## Browser support
+- **Taux de retrait** : non identifiable dans la base fournie (table `withdrawals` vide).
+  Le champ `coins_per_fcf_withdraw` reste `null` ; à renseigner après vérification dans
+  le code de l'application principale. Aucun indicateur de rentabilité n'invente ce taux.
+- **« En ligne »** : estimé via `last_seen_at` (fenêtre configurable), pas une connexion temps réel.
+- **Bénéfices** : les Coins non retirés ne sont **pas** considérés comme un bénéfice acquis.
+  Les indicateurs distingueront encaissé / en circulation / convertible / théorique.
+- Chart.js est **vendorisé en local** (`public/assets/js/vendor/`) : aucune dépendance CDN.
+- Non testé sur un serveur MySQL réel dans l'environnement de développement ;
+  validez les requêtes sur votre base avant mise en production.
 
-Latest two versions of Chrome, Edge, Firefox and Safari (desktop and mobile).
+## Crédits
 
-## Credits
-
-DropX Admin is built on these open-source projects:
-
-- [Next.js](https://github.com/vercel/next.js), [React](https://github.com/facebook/react), [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss), [Redux Toolkit](https://github.com/reduxjs/redux-toolkit), [React Redux](https://github.com/reduxjs/react-redux), [Recharts](https://github.com/recharts/recharts), [next-themes](https://github.com/pacocoursey/next-themes), [Sonner](https://github.com/emilkowalski/sonner), [clsx](https://github.com/lukeed/clsx) and [tailwind-merge](https://github.com/dcastil/tailwind-merge) (MIT)
-- [Lucide](https://github.com/lucide-icons/lucide) icons (ISC)
-- [Leaflet](https://github.com/Leaflet/Leaflet) (BSD-2-Clause); map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
-- [class-variance-authority](https://github.com/joe-bell/cva) (Apache-2.0)
-- [Geist](https://vercel.com/font) font by Vercel (SIL Open Font License 1.1)
-- Sample video "Big Buck Bunny" © Blender Foundation (CC BY 3.0); sample audio "SoundHelix Song 1" by T. Schürger
-- Demo avatars and brand assets are original work by DataDropX
-
-## License
-
-Free for personal and commercial use under the [DropX Admin License](LICENSE) (based on MIT):
-
-1. Keep the "Designed & developed by DataDropX" footer credit and its link to [datadropx.net](https://datadropx.net) visible.
-2. You may redistribute DropX Admin, original or modified, free of charge, including on template marketplaces, as long as the credit stays and DataDropX is named as the original author.
-3. Do not sell DropX Admin itself as a paid template, theme or UI kit. Selling the websites and apps you build with it is fine.
-
-## Author
-
-**DataDropX** · Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener noreferrer">ThemeWagon</a>
-
-- Website: [datadropx.net](https://datadropx.net)
-- Email: [hello@datadropx.net](mailto:hello@datadropx.net)
-
-If DropX Admin helps you, a star on GitHub is appreciated.
+Identité visuelle inspirée du template **DropX Admin** by
+[DataDropX](https://datadropx.net) (couleurs, layout, icônes). Aucune ligne de code du
+template n'est réutilisée : l'application est écrite from scratch en PHP.
+Graphiques : [Chart.js](https://www.chartjs.org/) (MIT).

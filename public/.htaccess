@@ -1,0 +1,9 @@
+# Page d'index par défaut
+DirectoryIndex index.php
+
+# En-têtes de sécurité (complémentaires à ceux envoyés en PHP)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
