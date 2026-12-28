@@ -68,6 +68,12 @@ switch ($route) {
     case 'player-toggle':
         \Duelo\Controllers\PlayersController::toggle();
         break;
+    case 'transactions':
+        \Duelo\Controllers\TransactionsController::deposits();
+        break;
+    case 'withdrawals':
+        \Duelo\Controllers\TransactionsController::withdrawals();
+        break;
     default:
         http_response_code(404);
         echo 'Page introuvable';
