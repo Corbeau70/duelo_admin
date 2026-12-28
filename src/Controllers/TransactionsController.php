@@ -8,7 +8,8 @@ use Duelo\Core\View;
 
 /**
  * Transactions : consultation en lecture des dépôts (payments) et
- * des retraits (withdrawals), avec statuts, références et filtres.
+ * des retraits (withdrawals), avec statuts, références, filtres
+ * de recherche, de statut et de date.
  */
 final class TransactionsController
 {
@@ -16,6 +17,9 @@ final class TransactionsController
     {
         $q = trim((string)($_GET['q'] ?? ''));
         $status = trim((string)($_GET['status'] ?? ''));
+        $dateFrom = self::cleanDate(trim((string)($_GET['date_from'] ?? '')));
+        $dateTo   = self::cleanDate(trim((string)($_GET['date_to'] ?? '')));
+
         $allowed = ['', 'pending', 'confirmed', 'failed', 'cancelled', 'refunded'];
         if (!in_array($status, $allowed, true)) {
             $status = '';
@@ -31,6 +35,14 @@ final class TransactionsController
             $where[] = '(u.username LIKE :q_user OR p.provider_reference LIKE :q_ref)';
             $params['q_user'] = '%' . $q . '%';
             $params['q_ref']  = '%' . $q . '%';
+        }
+        if ($dateFrom !== '') {
+            $where[] = 'p.created_at >= :date_from';
+            $params['date_from'] = $dateFrom . ' 00:00:00';
+        }
+        if ($dateTo !== '') {
+            $where[] = 'p.created_at <= :date_to';
+            $params['date_to'] = $dateTo . ' 23:59:59';
         }
         $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 
@@ -51,6 +63,8 @@ final class TransactionsController
             'rows'          => $rows,
             'q'             => $q,
             'status'        => $status,
+            'dateFrom'      => $dateFrom,
+            'dateTo'        => $dateTo,
             'statusOptions' => [
                 '' => 'Tous les statuts', 'pending' => 'En attente', 'confirmed' => 'Confirmés',
                 'failed' => 'Échoués', 'cancelled' => 'Annulés', 'refunded' => 'Remboursés',
@@ -62,6 +76,9 @@ final class TransactionsController
     {
         $q = trim((string)($_GET['q'] ?? ''));
         $status = trim((string)($_GET['status'] ?? ''));
+        $dateFrom = self::cleanDate(trim((string)($_GET['date_from'] ?? '')));
+        $dateTo   = self::cleanDate(trim((string)($_GET['date_to'] ?? '')));
+
         $allowed = ['', 'pending', 'processing', 'completed', 'failed', 'cancelled'];
         if (!in_array($status, $allowed, true)) {
             $status = '';
@@ -75,9 +92,17 @@ final class TransactionsController
         }
         if ($q !== '') {
             $where[] = '(u.username LIKE :q_user OR w.provider_payout_id LIKE :q_ref OR w.recipient_msisdn LIKE :q_msisdn)';
-            $params['q_user']    = '%' . $q . '%';
-            $params['q_ref']     = '%' . $q . '%';
-            $params['q_msisdn']  = '%' . $q . '%';
+            $params['q_user']   = '%' . $q . '%';
+            $params['q_ref']    = '%' . $q . '%';
+            $params['q_msisdn'] = '%' . $q . '%';
+        }
+        if ($dateFrom !== '') {
+            $where[] = 'w.created_at >= :date_from';
+            $params['date_from'] = $dateFrom . ' 00:00:00';
+        }
+        if ($dateTo !== '') {
+            $where[] = 'w.created_at <= :date_to';
+            $params['date_to'] = $dateTo . ' 23:59:59';
         }
         $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 
@@ -98,10 +123,18 @@ final class TransactionsController
             'rows'          => $rows,
             'q'             => $q,
             'status'        => $status,
+            'dateFrom'      => $dateFrom,
+            'dateTo'        => $dateTo,
             'statusOptions' => [
                 '' => 'Tous les statuts', 'pending' => 'En attente', 'processing' => 'En cours',
                 'completed' => 'Complétés', 'failed' => 'Échoués', 'cancelled' => 'Annulés',
             ],
         ]);
+    }
+
+    /** Valide un date au format Y-m-d, retourne '' si invalide. */
+    private static function cleanDate(string $v): string
+    {
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : '';
     }
 }

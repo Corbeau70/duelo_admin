@@ -34,8 +34,13 @@ $baseRoute = $isDeposits ? 'transactions' : 'withdrawals';
                     <?php endforeach; ?>
                 </select>
             </span>
+            <span class="field-inline date-range" title="Filtre sur la date de création">
+                <input type="date" name="date_from" class="input" value="<?= e($dateFrom ?? '') ?>" aria-label="Du">
+                <span class="text-muted">→</span>
+                <input type="date" name="date_to" class="input" value="<?= e($dateTo ?? '') ?>" aria-label="Au">
+            </span>
             <button type="submit" class="btn btn-primary btn-sm">Filtrer</button>
-            <?php if ($q !== '' || $status !== ''): ?>
+            <?php if ($q !== '' || $status !== '' || !empty($dateFrom) || !empty($dateTo)): ?>
                 <a class="btn btn-ghost btn-sm" href="<?= e(url($baseRoute)) ?>">Réinitialiser</a>
             <?php endif; ?>
         </form>

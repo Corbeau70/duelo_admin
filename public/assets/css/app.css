@@ -386,6 +386,8 @@ select.input { width: auto; }
 .badge-deleted { background: var(--muted); background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
 .filters-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .field-inline .input { min-width: 220px; }
+.date-range { display: inline-flex; align-items: center; gap: 6px; }
+.date-range .input { min-width: 0; width: auto; }
 .user-cell { display: inline-flex; align-items: center; gap: 8px; }
 .avatar-sm { width: 26px; height: 26px; font-size: 0.7rem; }
 
